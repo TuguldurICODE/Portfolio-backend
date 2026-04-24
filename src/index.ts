@@ -11,12 +11,7 @@ const app = express()
 const PORT = process.env.PORT || 5000
 
 app.use(cors({
-  origin: [
-    'http://localhost:5173',
-    'http://localhost:5174',
-    'https://tuguldurportfolio.web.app',
-    'https://tuguldurportfolio.firebaseapp.com',
-  ],
+  origin: '*',
   credentials: true
 }))
 app.use(express.json())
@@ -25,7 +20,11 @@ app.use('/api/auth', authRoutes)
 app.use('/api/visits', visitsRoutes)
 app.use('/api/admin', adminRoutes)
 
-app.get('/api/health', (_req, res) => res.json({ status: 'ok', time: new Date().toISOString() }))
+app.get('/api/health', (_req, res) => res.json({
+  status: 'ok',
+  time: new Date().toISOString(),
+  adminEmail: process.env.ADMIN_EMAIL || 'NOT SET'
+}))
 
 app.listen(PORT, () => {
   console.log(`Server running on http://localhost:${PORT}`)
